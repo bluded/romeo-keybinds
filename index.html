@@ -160,7 +160,7 @@ html.export-list .cols { grid-template-columns: repeat(3, 1fr); }
     <div class="titles">
       <p class="kicker">S.T.A.L.K.E.R. G.A.M.M.A. · CLIKRΔD addon collection</p>
       <h1><span class="unoff">Official</span> ROMEO Keybinds Infographic</h1>
-      <p class="lede">Every MCM hotkey that ROMEO's <code>xx-CLIKRΔD MCM Values</code> sets for a mod that's enabled in the ROMEO profile. Engine binds like movement, reload and use aren't shown because ROMEO doesn't change them.<span class="web-only"> Hover or tap a key for details.</span></p>
+      <p class="lede">Every MCM hotkey that ROMEO's <code>xx-CLIKRΔD MCM Values</code> sets for a mod that's enabled in the ROMEO profile, plus the default hotkeys of ROMEO-added mods it leaves unset. Engine binds like movement, reload and use aren't shown because ROMEO doesn't change them.<span class="web-only"> Hover or tap a key for details.</span></p>
     </div>
     <div class="brand">
       <span class="romeo">ROMEO <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 26 L26 8 M11 8 H26 V23" stroke="#111" stroke-width="5.5" fill="none" stroke-linecap="square"/></svg></span>
@@ -229,7 +229,7 @@ html.export-list .cols { grid-template-columns: repeat(3, 1fr); }
 
   <footer>
     <div class="stamp-block"><span>05 / 25 / 1979</span><div class="barcode" aria-hidden="true"></div><small>S.T.A.L.K.E.R. G.A.M.M.A. · ROMEO</small></div>
-    <div>Source: <code>GAMMA/mods/xx-CLIKRΔD MCM Values/gamedata/configs/axr_options.ltx</code>, matched against the mods enabled in <code>profiles/CLIKRΔD - ROMEO/modlist.txt</code>. Key entries for mods that aren't enabled (Dynamic Hipfire, Dynamic Viewmodel, Mags Redux, old 3DSS and free-zoom options, and others) are left out. Free Zoom F.O.C sets its own key to none. Furniture keys only work in Hideout Furniture placement mode. <span class="romeo-tag">ROMEO</span> marks mods that ROMEO adds on top of base GAMMA.</div>
+    <div>Source: <code>GAMMA/mods/xx-CLIKRΔD MCM Values/gamedata/configs/axr_options.ltx</code>, matched against the mods enabled in <code>profiles/CLIKRΔD - ROMEO/modlist.txt</code>. Key entries for mods that aren't enabled (Dynamic Hipfire, Dynamic Viewmodel, Mags Redux, old 3DSS and free-zoom options, and others) are left out. Free Zoom F.O.C sets its own key to none. Furniture keys only work in Hideout Furniture placement mode. Drop and disassemble keys only work on the item under the cursor while the inventory or a loot window is open. RF presets only work with the RF receiver out and empty hands. ZoneOS's keys aren't in the MCM values file, so they're its own defaults. <span class="romeo-tag">ROMEO</span> marks mods that ROMEO adds on top of base GAMMA.</div>
   </footer>
 </div>
 
@@ -255,7 +255,6 @@ html.export-list .cols { grid-template-columns: repeat(3, 1fr); }
 
   const BINDS = [
     { k: "MINUS", dik: 12, act: "Cinematic camera on/off", s: "Cinematic cam", mod: "Cinematic Camera — CLIKRΔD", cat: "clik", r: 1 },
-    { k: "NUM1", dik: 79, act: "Open lean position editor", s: "Lean editor", mod: "Lean v2 — CLIKRΔD", cat: "clik", r: 1 },
     { k: "NUM9", dik: 73, act: "ROMEO colour grade (LUT) on/off", s: "LUT on/off", mod: "Cinematic Camera — CLIKRΔD", cat: "clik", r: 1 },
     { k: "NUM8", dik: 72, act: "LUT window (on/off + intensity)", s: "LUT window", mod: "Cinematic Camera — CLIKRΔD", cat: "clik", r: 1 },
 
@@ -269,6 +268,7 @@ html.export-list .cols { grid-template-columns: repeat(3, 1fr); }
     { k: "MINUS", dik: 12, act: "Reflex sight reticle: previous", s: "Reticle prev", mod: "3DSS for GAMMA", cat: "weap" },
     { k: "V", dik: 47, mode: "2×", act: "Magnifier switch", s: "Magnifier", mod: "3DSS for GAMMA", cat: "weap" },
     { k: "NUM4", dik: 75, m: "Shift", act: "Weapon camo wheel", s: "Camo wheel", mod: "3DSS for GAMMA", cat: "weap" },
+    { k: "D2", dik: 3, act: "With two primaries: draw / holster sidearm (4 draws the second primary)", s: "Sidearm", mod: "ZoneOS ROMEO Edition (default key)", cat: "weap", r: 1 },
     { k: "NUMPLUS", dik: 78, act: "Toggle scope (tap: attach/detach · 2×: next scope)", s: "Toggle scope", mod: "Toggle Scope", cat: "weap" },
     { k: "NUMPLUS", dik: 78, m: "Shift", act: "Scope view: move weapon further", s: "Scope further", mod: "3DSS scope FOV", cat: "weap" },
     { k: "NUMMINUS", dik: 74, m: "Shift", act: "Scope view: move weapon closer", s: "Scope closer", mod: "3DSS scope FOV", cat: "weap" },
@@ -285,8 +285,19 @@ html.export-list .cols { grid-template-columns: repeat(3, 1fr); }
     { k: "M", dik: 50, m: "Alt", act: "Wearable devices menu", s: "Wearables", mod: "Wearable Devices", cat: "gear", r: 1 },
     { k: "M4", dik: 340, act: "Watch (tap: Promin inspect · hold: look at watch)", s: "Watch", mod: "Wearable Devices", cat: "gear", r: 1 },
     { k: "N", dik: 49, act: "Attach patches", s: "Patches", mod: "Attach Patches with hotkey", cat: "gear" },
-    { k: "LSHIFT", dik: 42, act: "Drop hovered item (inventory)", s: "Drop item (inventory)", mod: "GAMMA Press Key to Drop Item", cat: "gear" },
+    { k: "LSHIFT", dik: 42, act: "Drop hovered item (inventory)", s: "Drop item (inventory)", mod: "Drop Disassemble On Press", cat: "gear", ctx: "inv" },
+    { k: "MINUS", dik: 12, act: "Disassemble hovered item (inventory)", s: "Disassemble", mod: "Drop Disassemble On Press", cat: "gear", ctx: "inv" },
     { k: "LALT", dik: 56, act: "Autoloot", s: "Autoloot", mod: "Autolooter", cat: "gear" },
+    { k: "J", dik: 36, act: "KILO5K rangefinder: reticle colour red/green (while looking through it)", s: "Rangefinder", mod: "Western Goods", cat: "gear", r: 1, ctx: "rangefinder" },
+    { k: "D1", dik: 2, m: "Alt", act: "RF receiver: tune to preset 1 (1)", s: "RF preset", mod: "New Extensible RF Sources", cat: "gear", ctx: "rf" },
+    { k: "D2", dik: 3, m: "Alt", act: "RF receiver: tune to preset 2 (145)", s: "RF preset", mod: "New Extensible RF Sources", cat: "gear", ctx: "rf" },
+    { k: "D3", dik: 4, m: "Alt", act: "RF receiver: tune to preset 3 (300)", s: "RF preset", mod: "New Extensible RF Sources", cat: "gear", ctx: "rf" },
+    { k: "D4", dik: 5, m: "Alt", act: "RF receiver: tune to preset 4 (400)", s: "RF preset", mod: "New Extensible RF Sources", cat: "gear", ctx: "rf" },
+    { k: "D5", dik: 6, m: "Alt", act: "RF receiver: tune to preset 5 (500)", s: "RF preset", mod: "New Extensible RF Sources", cat: "gear", ctx: "rf" },
+    { k: "D6", dik: 7, m: "Alt", act: "RF receiver: tune to preset 6 (762)", s: "RF preset", mod: "New Extensible RF Sources", cat: "gear", ctx: "rf" },
+    { k: "D7", dik: 8, m: "Alt", act: "RF receiver: tune to preset 7 (810)", s: "RF preset", mod: "New Extensible RF Sources", cat: "gear", ctx: "rf" },
+    { k: "D8", dik: 9, m: "Alt", act: "RF receiver: tune to preset 8 (869)", s: "RF preset", mod: "New Extensible RF Sources", cat: "gear", ctx: "rf" },
+    { k: "D9", dik: 10, m: "Alt", act: "RF receiver: tune to preset 9 (915)", s: "RF preset", mod: "New Extensible RF Sources", cat: "gear", ctx: "rf" },
 
     { k: "K", dik: 37, act: "Skills menu", s: "Skills menu", mod: "Skill System", cat: "ui" },
     { k: "O", dik: 24, m: "Shift", act: "Device glow settings", s: "Device glow", mod: "Living Devices", cat: "ui", r: 1 },
@@ -299,6 +310,7 @@ html.export-list .cols { grid-template-columns: repeat(3, 1fr); }
     { k: "SLASH", dik: 53, act: "Minimap toggle", s: "Minimap", mod: "Minimap Toggle", cat: "ui" },
     { k: "SLASH", dik: 53, act: "Cartography mode", s: "Cartography", mod: "Personal Adjustable Waypoint", cat: "ui" },
     { k: "BSLASH", dik: 43, act: "PDA taskboard", s: "Taskboard", mod: "PDA Taskboard", cat: "ui" },
+    { k: "BSLASH", dik: 43, act: "zoneOS Settings open/close", s: "zoneOS", mod: "ZoneOS ROMEO Edition (default key)", cat: "ui", r: 1 },
     { k: "COMMA", dik: 51, act: "Previous pin icon", s: "Prev icon", mod: "Personal Adjustable Waypoint", cat: "ui" },
     { k: "COMMA", dik: 51, m: "Alt", act: "Previous pin set", s: "Prev set", mod: "Personal Adjustable Waypoint", cat: "ui" },
     { k: "PERIOD", dik: 52, act: "Next pin icon", s: "Next icon", mod: "Personal Adjustable Waypoint", cat: "ui" },
@@ -307,6 +319,7 @@ html.export-list .cols { grid-template-columns: repeat(3, 1fr); }
     { k: "Z", dik: 44, m: "Alt", act: "Hold + mouse wheel: change pin icon", s: "Icon scroll", mod: "Personal Adjustable Waypoint", cat: "ui" },
 
     { k: "BSLASH", dik: 43, act: "Teleport squad to you", s: "Squad teleport", mod: "Fair Fast Travel", cat: "comp" },
+    { k: "K", dik: 37, act: "Order escort helicopter to attack your target (Western Goods escort only)", s: "Heli attack", mod: "Western Goods", cat: "comp", r: 1 },
     { k: "NUM1", dik: 79, act: "Companions: cycle readiness", s: "Readiness", mod: "Useful Idiots (REDone Combat AI)", cat: "comp", r: 1 },
     { k: "NUM2", dik: 80, act: "Companions: cycle movement", s: "Movement", mod: "Useful Idiots (REDone Combat AI)", cat: "comp", r: 1 },
     { k: "NUM3", dik: 81, act: "Companions: move to point", s: "Move to point", mod: "Useful Idiots (REDone Combat AI)", cat: "comp", r: 1 },
@@ -380,7 +393,8 @@ html.export-list .cols { grid-template-columns: repeat(3, 1fr); }
 
   const byKey = {};
   BINDS.forEach(b => (byKey[b.k] = byKey[b.k] || []).push(b));
-  const sig = b => b.k + "|" + (b.m || "") + "|" + (b.mode || "");
+  // ctx marks binds that only fire in one situation (the inventory, the RF receiver, the rangefinder), so they don't clash with normal binds on the same key
+  const sig = b => b.k + "|" + (b.m || "") + "|" + (b.mode || "") + "|" + (b.ctx || "");
   const sigCount = {};
   BINDS.forEach(b => sigCount[sig(b)] = (sigCount[sig(b)] || 0) + 1);
   const shared = Object.keys(sigCount).filter(s => sigCount[s] > 1);

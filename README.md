@@ -1,6 +1,6 @@
 # Official ROMEO Keybinds
 
-Every MCM hotkey that the **CLIKRΔD ROMEO** addon collection for S.T.A.L.K.E.R. G.A.M.M.A. sets, on one interactive keyboard and mouse map.
+Every MCM hotkey that the **CLIKRΔD ROMEO** addon collection for S.T.A.L.K.E.R. G.A.M.M.A. sets, plus the default hotkeys of the mods ROMEO adds, on one interactive keyboard and mouse map.
 
 **[Open the interactive page →](https://bluded.github.io/romeo-keybinds/)**
 
@@ -28,8 +28,11 @@ It works in any modern browser, including on phones.
 
 - **Only MCM hotkeys are shown.** Movement, reload, use and the other base-game binds aren't listed, because ROMEO doesn't change them.
 - **MCM is the source of truth.** If your game behaves differently, check the mod's page in the MCM menu (Esc → MCM). You can rebind any of these keys there too.
-- **Shared keys.** `-`, `/`, `\`, `;`, `Num 1` and `Num 3` each trigger two mods with the same press. Rebind one of them in MCM if that gets in the way.
+- **Shared keys.** `-`, `/`, `;`, `K` and `Num 3` each trigger two mods with the same press, and `\` triggers three (PDA taskboard, zoneOS Settings and squad teleport). Rebind one of them in MCM if that gets in the way. `K` only clashes while a Western Goods helicopter is escorting you.
 - **Tap vs. hold.** `F`, `H`, `R` and `Space` do different things on tap, double-tap and hold. A tap-mode action fires as soon as the key goes down, so holding the key can trigger it as well.
+- **Inventory keys** (`Left Shift` drop, `-` disassemble) act on the item under the cursor, and only while the inventory or a loot window is open. That's why `-` disassembling doesn't count as a shared key.
+- **Device keys.** `Alt` + `1`–`9` tune the RF receiver to its saved presets, but only while the receiver is out and your hands are empty. `J` only works while you look through the KILO5K rangefinder. Neither clashes with anything else.
+- **ZoneOS keys** (`\` settings, `2` sidearm) are ZoneOS's own defaults: ROMEO's MCM values don't set them, so change them in zoneOS Settings. The sidearm key only takes over `2` when you carry two primaries, and then `4` draws the second primary.
 - **Hideout furniture keys** (`Home`, `Tab`, `Caps Lock`) only do something in Hideout Furniture placement mode.
 - **Cinematic camera.** `-` starts the fly camera, which takes over every key until you exit with `-` or `Esc`. Inside it: `W A S D` move, `Ctrl` + `W`/`S` go up/down, `Shift` is fast, `V` toggles slow, and the mouse wheel cycles speed. The LUT keys (`Num 9`, `Num 8`) work both in and out of the camera.
 
@@ -42,7 +45,6 @@ It works in any modern browser, including on phones.
 | Input | Action | Mod |
 |---|---|---|
 | `-` | Cinematic camera on/off | Cinematic Camera — CLIKRΔD ★ |
-| `Num 1` | Open lean position editor | Lean v2 — CLIKRΔD ★ |
 | `Num 9` | ROMEO colour grade (LUT) on/off | Cinematic Camera — CLIKRΔD ★ |
 | `Num 8` | LUT window (on/off + intensity) | Cinematic Camera — CLIKRΔD ★ |
 
@@ -60,6 +62,7 @@ It works in any modern browser, including on phones.
 | `-` | Reflex sight reticle: previous | 3DSS for GAMMA |
 | `V` (double-tap) | Magnifier switch | 3DSS for GAMMA |
 | `Shift` + `Num 4` | Weapon camo wheel | 3DSS for GAMMA |
+| `2` | With two primaries: draw / holster sidearm (`4` draws the second primary) | ZoneOS ROMEO Edition (default key) ★ |
 | `Num +` | Toggle scope (tap: attach/detach · 2×: next scope) | Toggle Scope |
 | `Shift` + `Num +` | Scope view: move weapon further | 3DSS scope FOV |
 | `Shift` + `Num -` | Scope view: move weapon closer | 3DSS scope FOV |
@@ -80,8 +83,19 @@ It works in any modern browser, including on phones.
 | `Alt` + `M` | Wearable devices menu | Wearable Devices ★ |
 | `Mouse 4` | Watch (tap: Promin inspect · hold: look at watch) | Wearable Devices ★ |
 | `N` | Attach patches | Attach Patches with hotkey |
-| `Left Shift` | Drop hovered item (inventory) | GAMMA Press Key to Drop Item |
+| `Left Shift` | Drop hovered item (inventory) | Drop Disassemble On Press |
+| `-` | Disassemble hovered item (inventory) | Drop Disassemble On Press |
 | `Left Alt` | Autoloot | Autolooter |
+| `J` | KILO5K rangefinder: reticle colour red/green (while looking through it) | Western Goods ★ |
+| `Alt` + `1` | RF receiver: tune to preset 1 (1) | New Extensible RF Sources |
+| `Alt` + `2` | RF receiver: tune to preset 2 (145) | New Extensible RF Sources |
+| `Alt` + `3` | RF receiver: tune to preset 3 (300) | New Extensible RF Sources |
+| `Alt` + `4` | RF receiver: tune to preset 4 (400) | New Extensible RF Sources |
+| `Alt` + `5` | RF receiver: tune to preset 5 (500) | New Extensible RF Sources |
+| `Alt` + `6` | RF receiver: tune to preset 6 (762) | New Extensible RF Sources |
+| `Alt` + `7` | RF receiver: tune to preset 7 (810) | New Extensible RF Sources |
+| `Alt` + `8` | RF receiver: tune to preset 8 (869) | New Extensible RF Sources |
+| `Alt` + `9` | RF receiver: tune to preset 9 (915) | New Extensible RF Sources |
 
 ### PDA, HUD & map
 
@@ -98,6 +112,7 @@ It works in any modern browser, including on phones.
 | `/` | Minimap toggle | Minimap Toggle |
 | `/` | Cartography mode | Personal Adjustable Waypoint |
 | `\` | PDA taskboard | PDA Taskboard |
+| `\` | zoneOS Settings open/close | ZoneOS ROMEO Edition (default key) ★ |
 | `,` | Previous pin icon | Personal Adjustable Waypoint |
 | `Alt` + `,` | Previous pin set | Personal Adjustable Waypoint |
 | `.` | Next pin icon | Personal Adjustable Waypoint |
@@ -110,6 +125,7 @@ It works in any modern browser, including on phones.
 | Input | Action | Mod |
 |---|---|---|
 | `\` | Teleport squad to you | Fair Fast Travel |
+| `K` | Order escort helicopter to attack your target (Western Goods escort only) | Western Goods ★ |
 | `Num 1` | Companions: cycle readiness | Useful Idiots (REDone Combat AI) ★ |
 | `Num 2` | Companions: cycle movement | Useful Idiots (REDone Combat AI) ★ |
 | `Num 3` | Companions: move to point | Useful Idiots (REDone Combat AI) ★ |
@@ -137,7 +153,7 @@ The binds were read from ROMEO's MCM values file and checked against the ROMEO m
 - `GAMMA/mods/xx-CLIKRΔD MCM Values/gamedata/configs/axr_options.ltx` holds the key values.
 - `GAMMA/profiles/CLIKRΔD - ROMEO/modlist.txt` says which mods are enabled.
 
-Each key entry was matched to the enabled mod whose MCM menu reads it. Entries for mods that aren't enabled in ROMEO are left out; the file still carries keys for Dynamic Hipfire, Dynamic Viewmodel, Mags Redux, older 3DSS and free-zoom options, and a few others. Free Zoom F.O.C sets its own key to none, so it isn't listed.
+Each key entry was matched to the enabled mod whose MCM menu defines it as a key bind. Mods that ROMEO adds were also checked for hotkeys that the values file leaves unset; those run on the mod's default key and are marked "default key". Entries for mods that aren't enabled in ROMEO are left out; the file still carries keys for Dynamic Hipfire, Dynamic Viewmodel, Mags Redux, older 3DSS and free-zoom options, and a few others. Free Zoom F.O.C sets its own key to none, so it isn't listed.
 
 **Key codes.** The game stores keys as DirectInput codes ("DIK"), so the file says `= 19` rather than `R`. The page shows these codes next to each bind. Mouse buttons use Anomaly's own codes: `337` = Mouse 1 through `341` = Mouse 5.
 
